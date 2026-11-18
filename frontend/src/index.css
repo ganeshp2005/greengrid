@@ -1,0 +1,100 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    background-color: #071426;
+    color: #F8FAFC;
+    overflow-x: hidden;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0B1728;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #1F334E;
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #00D68F;
+  }
+}
+
+@layer utilities {
+  .glass-card {
+    background: rgba(17, 34, 56, 0.7);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(31, 51, 78, 0.8);
+  }
+  
+  .glass-card-hover {
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .glass-card-hover:hover {
+    border-color: rgba(0, 214, 143, 0.4);
+    box-shadow: 0 10px 25px -5px rgba(0, 214, 143, 0.1);
+    transform: translateY(-2px);
+  }
+
+  .glow-text-emerald {
+    text-shadow: 0 0 12px rgba(0, 214, 143, 0.5);
+  }
+
+  .glow-text-cyan {
+    text-shadow: 0 0 12px rgba(32, 217, 245, 0.5);
+  }
+
+  .bg-radial-glow {
+    background: radial-gradient(circle at 50% 0%, rgba(0, 214, 143, 0.15) 0%, rgba(7, 20, 38, 0) 70%);
+  }
+
+  .bg-grid-pattern {
+    background-size: 32px 32px;
+    background-image: 
+      linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  }
+
+  .energy-flow {
+    animation: energy-dash 14s linear infinite;
+  }
+
+  .hero-node {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: node-breathe 4s ease-in-out infinite;
+  }
+
+  .hero-node-delay { animation-delay: 1.2s; }
+  .hero-node-delay2 { animation-delay: 2.1s; }
+
+  .hero-orbit {
+    transform-origin: 220px 116px;
+    animation: orbit-pulse 5s ease-in-out infinite;
+  }
+
+  @keyframes energy-dash {
+    to { stroke-dashoffset: -48; }
+  }
+
+  @keyframes node-breathe {
+    0%, 100% { opacity: .82; }
+    50% { opacity: 1; }
+  }
+
+  @keyframes orbit-pulse {
+    0%, 100% { opacity: .55; transform: scale(.96); }
+    50% { opacity: 1; transform: scale(1.04); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .energy-flow, .hero-node, .hero-orbit { animation: none; }
+  }
+}
