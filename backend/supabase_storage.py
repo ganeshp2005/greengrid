@@ -9,7 +9,7 @@ logger = logging.getLogger("greengrid.supabase")
 
 # Default demo Supabase settings (can be overridden via env vars or UI settings)
 DEFAULT_SUPABASE_URL = os.getenv("SUPABASE_URL", "https://greengrid-cluster.supabase.co")
-DEFAULT_SUPABASE_KEY = os.getenv()
+DEFAULT_SUPABASE_KEY = os.getenv("SUPABASE_KEY", "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.greengrid-demo-anon-key")
 
 class SupabaseStorageManager:
     def __init__(self):
